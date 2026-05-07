@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>فروش سرویس | استارلینک و کانفیگ </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tahoma', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f5f0e8 0%, #ede5d8 100%);
+            min-height: 100vh;
+            padding: 2rem 1.2rem;
+            color: #000000;
+            position: relative;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* لوگو */
+        .logo-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f5f0e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.6s ease-out, visibility 0s linear 0.6s;
+        }
+
+        .logo-box {
+            text-align: center;
+            animation: logoAnim 2s forwards;
+        }
+
+        @keyframes logoAnim {
+            0% { opacity: 0; transform: scale(0.6) translateY(30px); }
+            15% { opacity: 1; transform: scale(1.05) translateY(0); }
+            30% { opacity: 1; transform: scale(1) translateY(0); }
+            85% { opacity: 1; transform: scale(1) translateY(0); }
+            100% { opacity: 0; transform: scale(0.95) translateY(-15px); visibility: hidden; }
+        }
+
+        .logo-vpn {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #c27e3a, #8b5e2e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: 4px;
+        }
+
+        .logo-sub {
+            font-size: 1rem;
+            color: #8b5e2e;
+            margin-top: 12px;
+            font-weight: 500;
+        }
+
+        /* تپش آروم */
+        @keyframes gentlePulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 rgba(0,0,0,0.05); }
+            50% { transform: scale(1.01); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+            100% { transform: scale(1); box-shadow: 0 0 0 rgba(0,0,0,0.05); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid #d4c5a9;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            transition: 0.2s;
+            animation: gentlePulse 3.5s infinite;
+        }
+
+        .card:hover {
+            border-color: #c27e3a;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+        }
+
+        .badge-star {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f0e8dc;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #000000;
+            border: 1px solid #c27e3a;
+            margin-bottom: 1rem;
+            animation: gentlePulse 3s infinite;
+        }
+
+        h2 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #000000;
+            margin-bottom: 0.8rem;
+            animation: gentlePulse 3.5s infinite;
+        }
+
+        p, .price-gb, .support-badge, .feature, .alert-box, .warning-box, .note-box, .trust-text, .footer-note {
+            color: #000000;
+        }
+
+        .price-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1.5rem 0;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f5efe6;
+            padding: 0.9rem 1.2rem;
+            border-radius: 1.5rem;
+            border: 1px solid #d4c5a9;
+            cursor: pointer;
+            transition: 0.2s;
+            animation: gentlePulse 4s infinite;
+        }
+
+        .price-row:hover {
+            background: #ede3d5;
+            border-color: #c27e3a;
+            transform: scale(1.01);
+        }
+
+        .price-gb {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #000000;
+        }
+
+        .price-amount {
+            font-weight: 900;
+            font-size: 1.45rem;
+            color: #c27e3a;
+            animation: gentlePulse 3s infinite;
+            display: inline-block;
+        }
+
+        .price-amount small {
+            font-size: 0.7rem;
+            color: #5a4a3a;
+        }
+
+        .support-badge {
+            background: #f0e8dc;
+            border-radius: 50px;
+            padding: 0.5rem 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #000000;
+            animation: gentlePulse 3s infinite;
+        }
+
+        .hot-offer {
+            border: 2px solid #c27e3a;
+            background: #fefaf5;
+        }
+
+        .per-gb-price {
+            background: #f5efe6;
+            border-radius: 1.8rem;
+            padding: 1rem;
+            text-align: center;
+            margin: 1rem 0;
+            border: 1px solid #c27e3a;
+            cursor: pointer;
+            transition: 0.2s;
+            animation: gentlePulse 3.5s infinite;
+        }
+
+        .per-gb-price:hover {
+            background: #ede3d5;
+            transform: scale(1.01);
+        }
+
+        .big-price {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: #c27e3a;
+            animation: gentlePulse 3s infinite;
+            display: inline-block;
+        }
+
+        .flex-badge {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 1rem 0;
+        }
+
+        .feature {
+            background: #f0e8dc;
+            border-radius: 60px;
+            padding: 0.45rem 1.1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #000000;
+            border: 1px solid #d4c5a9;
+            cursor: pointer;
+            transition: 0.2s;
+            animation: gentlePulse 3s infinite;
+        }
+
+        .feature:hover {
+            background: #e8ddcd;
+            border-color: #c27e3a;
+            transform: scale(1.02);
+        }
+
+        .alert-box {
+            background: #fdf0ea;
+            border-right: 4px solid #e88c5a;
+            padding: 0.9rem 1rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #000000;
+            animation: gentlePulse 3.5s infinite;
+        }
+
+        .warning-box {
+            background: #fef5e6;
+            border-right: 4px solid #e8a84d;
+            padding: 0.9rem 1rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #000000;
+            animation: gentlePulse 3.8s infinite;
+        }
+
+        .note-box {
+            background: #e8e4dc;
+            border-radius: 1rem;
+            padding: 0.9rem;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #000000;
+            animation: gentlePulse 3.2s infinite;
+        }
+
+        .btn-soroush {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background: linear-gradient(105deg, #2c6eb0, #1a4b7a);
+            border: none;
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 800;
+            font-family: inherit;
+            color: white;
+            border-radius: 3rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 1rem;
+            border: 1px solid #5f9eff;
+            animation: gentlePulse 3s infinite;
+        }
+
+        .btn-soroush:hover {
+            background: linear-gradient(105deg, #3e86cf, #2662a0);
+            transform: scale(1.01);
+        }
+
+        .trust-text {
+            color: #1a4b7a;
+            font-weight: 800;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 1.2rem;
+            background: #f0e8dc;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            animation: gentlePulse 3.2s infinite;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 1rem;
+            color: #000000;
+            font-weight: 500;
+        }
+
+        /* مودال */
+        .custom-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            z-index: 20000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+
+        .custom-modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #fefaf5;
+            border-radius: 2rem;
+            padding: 2rem;
+            max-width: 400px;
+            width: 85%;
+            text-align: center;
+            border: 1px solid #c27e3a;
+        }
+
+        .modal-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .modal-title { font-size: 1.4rem; font-weight: 800; color: #000000; margin-bottom: 1rem; }
+        .modal-message { font-size: 0.95rem; color: #000000; margin-bottom: 1.5rem; line-height: 1.5; font-weight: 500; }
+        .modal-buttons { display: flex; gap: 1rem; justify-content: center; }
+
+        .modal-btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .modal-btn.confirm {
+            background: linear-gradient(105deg, #2c6eb0, #1a4b7a);
+            color: white;
+        }
+
+        .modal-btn.cancel {
+            background: #e0d5c8;
+            color: #000000;
+            font-weight: 700;
+        }
+
+        @media (max-width: 550px) {
+            body { padding: 1rem; }
+            h2 { font-size: 1.4rem; }
+            .price-amount { font-size: 1.2rem; }
+            .big-price { font-size: 1.7rem; }
+            .logo-vpn { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="logo-overlay" id="logoOverlay">
+    <div class="logo-box">
+        <div class="logo-vpn"> 𝐗𝟐𝐫𝐚𝐲 𝐒𝐡𝐨𝐩 </div>
+        <div class="logo-sub">خریدی امن و مطمئن را با ما تجربه کنید.</div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="card" style="text-align: center;">
+        <div style="font-size: 2rem;"></div>
+        <h2>واسطه مطمئن سرویس های 𝐕𝟐𝐫𝐚𝐲-𝐕𝟐𝐁𝐨𝐱 </h2>
+        <p style="font-size: 1rem; font-weight: 600; color: #000000;">ما شخصاً سازنده سرویس‌ها نیستیم؛ صرفاً نقش <strong style="color:#c27e3a;">واسطه مطمئن</strong> را ایفا می‌کنیم.</p>
+        <p style="font-size: 0.9rem; color: #3a3a3a; margin-top: 0.5rem; font-weight: 500;">سرویس‌ها از تلگرام فروشنده دریافت شده و به خریدار در <strong> سروش+</strong> منتقل می‌شود.</p>
+    </div>
+
+    <div class="card">
+        <div class="badge-star"><span>📡</span> استارلینک | بازگشت وجه تضمینی</div>
+        <h2>📡 تعرفه کانفیگ استارلینک</h2>
+        <div class="price-grid">
+            <div class="price-row"><span class="price-gb">📡 𝟷 گیگابایت</span><span class="price-amount"> 𝟣,𝟦𝟢𝟢 <small>تومان</small></span></div>
+            <div class="price-row"><span class="price-gb">📡 𝟸 گیگابایت</span><span class="price-amount"> 𝟤,𝟨𝟢𝟢 <small>تومان</small></span></div>
+            <div class="price-row"><span class="price-gb">📡 𝟹 گیگابایت</span><span class="price-amount">𝟥,𝟦𝟢𝟢 <small>تومان</small></span></div>
+            <div class="price-row"><span class="price-gb">📡 𝟻 گیگابایت</span><span class="price-amount">𝟧,𝟣𝟢𝟢 <small>تومان</small></span></div>
+        </div>
+        <div class="support-badge"><span>🎧</span> همراه با پشتیبانی 𝟸𝟺 ساعته </div>
+    </div>
+
+    <div class="card hot-offer">
+        <div class="badge-star" style="background:#f0e0cc;"><span>🔥</span> پیشنهاد پرفروش و استثنایی</div>
+        <h2>🔥 کانفیگ به‌صورت گیگی</h2>
+        <p style="font-size: 1rem; font-weight: 600; color: #000000;">امکان خرید حتی <strong>۱ گیگ به‌صورت تکی</strong> | قیمت هر گیگ : <span style="background:#e0d0c0; padding:0 10px; border-radius:30px; font-weight:900; color:#c27e3a;">  𝟼𝟶𝟶 هزار تومان </span></p>
+        <div class="per-gb-price">
+            <span class="big-price">𝟻 گیگ = 𝟸,𝟻𝟶𝟶 تومان</span>
+            <div style="font-size:0.75rem; margin-top: 5px; color:#000000; font-weight:500;">(اقتصادی‌تر از خرید تکی) ⚡</div>
+        </div>
+        <div class="flex-badge">
+            <span class="feature">🕘 𝟷 گیگ تکی</span>
+            <span class="feature">🤲 𝟸 گیگ</span>
+            <span class="feature">𝟹 گیگ</span>
+        </div>
+        <div class="note-box">✅ تضمین ارتباط برای نیاز فوری (خانواده و کاری) — اعتماد شما اعتبار ماست</div>
+    </div>
+
+    <div class="card">
+        <h2>⚠️ نکات کلیدی و هشدارها</h2>
+        <div class="alert-box"><span>🚫</span> <strong>عدم بازگشت وجه برای سرویس‌های غیر از استارلینک</strong><br>تمام سرویس‌ها با فروشندگان هماهنگ شده‌اند.</div>
+        <div class="warning-box"><span>🛰️</span> <strong>هشدار فنی:</strong> هیچ تضمینی برای پریدن یا قطع شدن سرویس‌ها وجود ندارد (به‌جز استارلینک).</div>
+        <div class="alert-box" style="background:#f0e0d8;"><span>📢</span> <strong>توجه تست ناپذیری:</strong> امکان دریافت تست از تلگرام وجود ندارد. درخواست ندهید در غیر این صورت <strong style="color:#c27e3a;">بلاک می‌شوید</strong>.</div>
+        <div class="note-box">🤝 ما تضمین می‌کنیم سرویس به دست شما برسد و پول شما از بین نرود.<br>اولویت با نیاز فوری (خانواده یا کاری).</div>
+    </div>
+
+    <div class="card" id="contactSection">
+        <div style="text-align: center;">
+            <div style="font-size: 2rem;">📩</div>
+            <h2>سفارش و ارتباط سریع</h2>
+            <p style="margin: 0.5rem 0; font-size: 0.95rem; font-weight: 600; color: #000000;">برای ثبت سفارش یا دریافت اطلاعات بیشتر از راه‌های زیر اقدام کنید:</p>
+            
+            <div class="flex-badge" style="justify-content: center;">
+                <span class="feature" id="soroushLink" style="cursor: pointer; background:#e0d5c8; font-size: 1rem; font-weight: 700;">💬 سروش+ : <strong style="color:#2c6eb0;">@𝗟𝗨𝗫_𝗩𝗣𝗡</strong></span>
+            </div>
+
+            <button class="btn-soroush" id="soroushSupportBtn">📨 ارتباط با پشتیبانی در سروش+</button>
+
+            <div class="trust-text"><span>🩵</span> اعتماد شما اعتبار ماست 🩵🫶</div>
+            <div class="footer-note">❤️ واسطه رسمی و معتبر کانفیگ‌ها — ضمانت دریافت سرویس</div>
+        </div>
+    </div>
+</div>
+
+<div id="customModal" class="custom-modal">
+    <div class="modal-content">
+        <div class="modal-icon">📨</div>
+        <div class="modal-title">ارتباط با پشتیبانی در سروش+</div>
+        <div class="modal-message">کاربر گرامی، در صورتی که از نسخه وب سروش استفاده می‌کنید و اپلیکیشن سروش را نصب ندارید، روی گزینه <strong style="color:#c27e3a;">«تأیید»</strong> کلیک کنید.</div>
+        <div class="modal-buttons">
+            <button class="modal-btn confirm" id="modalConfirm">✔ تأیید</button>
+            <button class="modal-btn cancel" id="modalCancel">✖ لغو</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // لوگو
+        const logo = document.getElementById('logoOverlay');
+        if (logo) {
+            setTimeout(() => {
+                logo.style.opacity = '0';
+                logo.style.visibility = 'hidden';
+            }, 2000);
+        }
+        
+        // اسکرول آروم به بخش ارتباط
+        const contactSection = document.getElementById('contactSection');
+        function scrollToContact() {
+            if (contactSection) {
+                contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        document.querySelectorAll('.price-row').forEach(el => el.addEventListener('click', scrollToContact));
+        document.querySelectorAll('.per-gb-price').forEach(el => el.addEventListener('click', scrollToContact));
+        document.querySelectorAll('.feature').forEach(el => {
+            if (el.id !== 'soroushLink') {
+                el.addEventListener('click', scrollToContact);
+            }
+        });
+        
+        // لینک مستقیم سروش+
+        const soroushLink = document.getElementById('soroushLink');
+        if (soroushLink) {
+            soroushLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.open('https://splus.ir/Lux_vpn', '_blank');
+            });
+        }
+        
+        // مودال سروش+
+        const modal = document.getElementById('customModal');
+        const confirmBtn = document.getElementById('modalConfirm');
+        const cancelBtn = document.getElementById('modalCancel');
+        let pending = null;
+        
+        function showModal(cb) { pending = cb; modal.classList.add('active'); }
+        function closeModal() { modal.classList.remove('active'); pending = null; }
+        
+        if (confirmBtn) confirmBtn.onclick = () => { if(pending) pending(true); closeModal(); };
+        if (cancelBtn) cancelBtn.onclick = () => { if(pending) pending(false); closeModal(); };
+        if (modal) modal.addEventListener('click', (e) => { if(e.target === modal) { if(pending) pending(false); closeModal(); } });
+        
+        function openSoroush() {
+            const deep = "soroush://lookup?key=Lux_Vpn";
+            const web = "https://web.splus.ir/#/im?p=c/Lux_vpn";
+            const start = Date.now();
+            window.location.href = deep;
+            setTimeout(() => {
+                if (Date.now() - start < 2500) {
+                    showModal((ok) => { if(ok) window.open(web, '_blank'); });
+                }
+            }, 2000);
+        }
+        
+        const soroushBtn = document.getElementById('soroushSupportBtn');
+        if (soroushBtn) soroushBtn.addEventListener('click', (e) => { e.preventDefault(); openSoroush(); });
+    })();
+</script>
+</body>
+  </html>
